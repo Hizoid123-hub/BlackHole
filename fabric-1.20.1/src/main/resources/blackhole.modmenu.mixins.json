@@ -1,0 +1,14 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "net.hizoid123.blackhole.client.compat.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [],
+  "client": [
+    "DescriptionListWidgetMixin",
+    "ModListWidgetMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

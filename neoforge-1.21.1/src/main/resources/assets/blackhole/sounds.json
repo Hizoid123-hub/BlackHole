@@ -1,0 +1,10 @@
+{
+  "ambient": {
+    "sounds": [
+      {
+        "name": "blackhole:ambient",
+        "stream": true
+      }
+    ]
+  }
+}

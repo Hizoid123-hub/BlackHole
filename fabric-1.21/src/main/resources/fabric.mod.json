@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "blackhole",
+  "version": "${version}",
+  "name": "BlackHole",
+  "authors": [
+    "Hizoid123"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/blackhole-hizoid123"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "icon": "assets/blackhole/icon.png",
+  "entrypoints": {
+    "client": [
+      "net.hizoid123.blackhole.client.BlackHoleClient"
+    ]
+  },
+  "mixins": [
+    "blackhole.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}",
+    "fzzy_config": "*"
+  },
+  "suggests": { "modmenu": "*" }
+}

@@ -1,0 +1,76 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.151'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = "NeoForged"
+        url = "https://maven.neoforged.net/releases"
+    }
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+        content {
+            includeGroup "maven.modrinth"
+        }
+    }
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+legacyForge {
+    enable {
+        neoForgeVersion = project.neo_version
+    }
+
+    runs {
+        client {
+            client()
+        }
+    }
+
+    mods {
+        "${project.mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+mixin {
+    config "blackhole.mixins.json"
+}
+
+mixin.add(sourceSets.main, "blackhole.refmap.json")
+
+dependencies {
+    annotationProcessor "org.spongepowered:mixin:0.8.5:processor"
+    compileOnly "io.github.llamalad7:mixinextras-common:0.5.5"
+    modImplementation "io.github.llamalad7:mixinextras-forge:0.5.5"
+    modImplementation "maven.modrinth:fzzy-config:${project.fzzy_config_version}"
+    modImplementation "maven.modrinth:kotlin-for-forge:${project.klf_version}"
+    compileOnly "org.jetbrains.kotlin:kotlin-stdlib:2.4.21"
+    compileOnly "org.jetbrains.kotlin:kotlin-reflect:2.4.21"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = "UTF-8"
+    it.options.release = 17
+}
+
+jar {
+    manifest {
+        attributes 'MixinConfigs': 'blackhole.mixins.json'
+    }
+    from("LICENSE.txt") {
+        rename { "${it}_${project.archives_base_name}" }
+    }
+}

@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.hizoid123.blackhole.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [],
+  "client": [
+    "AbstractWidgetMixin",
+    "GuiGraphicsExtractorMixin",
+    "GuiRendererMixin",
+    "ScreenMixin",
+    "TitleScreenMixin",
+    "ToastInstanceMixin",
+    "SkyRendererMixin",
+    "LevelLoadingScreenMixin",
+    "ProgressScreenMixin",
+    "LevelLoadingScreenAccessor",
+    "ProgressScreenAccessor",
+    "AbstractSelectionListMixin",
+    "MouseHandlerAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

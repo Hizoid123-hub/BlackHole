@@ -1,0 +1,45 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "blackhole"
+version = "0.96+1.21.1-neoforge"
+displayName = "BlackHole"
+authors = "Hizoid123"
+iconFile = "assets/blackhole/icon.png"
+logoFile = "assets/blackhole/icon.png"
+description = '''
+Black hole menus, glass UI, animations and sound.
+'''
+
+[[mixins]]
+config = "blackhole.mixins.json"
+
+[[dependencies.blackhole]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.268,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.blackhole]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.blackhole]]
+modId = "fzzy_config"
+type = "required"
+versionRange = "[0.7.7,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.blackhole]]
+modId = "kotlinforforge"
+type = "required"
+versionRange = "[5.13.0,)"
+ordering = "NONE"
+side = "CLIENT"
