@@ -40,6 +40,15 @@
 
 Версии загрузчиков и зависимости конкретного проекта задаются в его `gradle.properties` и `build.gradle`.
 
+## Старые версии
+
+Предыдущие версии мода (Fabric 26.2) лежат в релизах GitHub:
+
+- [BlackHole 0.5](https://github.com/Hizoid123-hub/BlackHole/releases/tag/v0.5) — первая версия
+- [BlackHole 0.6](https://github.com/Hizoid123-hub/BlackHole/releases/tag/v0.6)
+- [BlackHole 0.9](https://github.com/Hizoid123-hub/BlackHole/releases/tag/v0.9)
+- [BlackHole 0.91](https://github.com/Hizoid123-hub/BlackHole/releases/tag/v0.91)
+
 ## Зависимости мода
 
 - **Fabric:** Fabric Loader + Fabric API + Fzzy Config (Mod Menu — по желанию).
