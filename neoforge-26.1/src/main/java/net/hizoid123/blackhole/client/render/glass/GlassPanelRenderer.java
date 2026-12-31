@@ -26,6 +26,11 @@ public final class GlassPanelRenderer {
 
     public static void draw(GuiGraphicsExtractor graphics, int x, int y, int width, int height,
                             float strength, float fill, boolean boxy, float[] tintOverride) {
+        draw(graphics, x, y, width, height, strength, fill, boxy, tintOverride, false);
+    }
+
+    public static void draw(GuiGraphicsExtractor graphics, int x, int y, int width, int height,
+                            float strength, float fill, boolean boxy, float[] tintOverride, boolean square) {
         ScreenShaderParams.ensureGlass();
 
         long now = System.nanoTime();
@@ -47,7 +52,7 @@ public final class GlassPanelRenderer {
         int s7 = Math.round(clamp01(strength * density * 0.5f) * 127f);
         int a = (s7 << 1) | (boxy ? 1 : 0);
 
-        graphics.fill(GlassPipelines.GLASS_PANEL, x, y, x + width, y + height,
+        graphics.fill(square ? GlassPipelines.GLASS_PANEL_SQUARE : GlassPipelines.GLASS_PANEL, x, y, x + width, y + height,
                 (a << 24) | (r << 16) | (g << 8) | b);
     }
 }

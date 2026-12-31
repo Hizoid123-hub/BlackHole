@@ -29,11 +29,16 @@ public final class GlassPanelRenderer {
 
     public static void draw(GuiGraphics graphics, int x, int y, int width, int height,
                             float strength, float fill, boolean boxy, float[] tintOverride) {
+        draw(graphics, x, y, width, height, strength, fill, boxy, tintOverride, false);
+    }
+
+    public static void draw(GuiGraphics graphics, int x, int y, int width, int height,
+                            float strength, float fill, boolean boxy, float[] tintOverride, boolean square) {
         ShaderInstance shader = ShaderManager.glass();
         if (shader == null) {
             return;
         }
-        ScreenShaderParams.applyGlass(shader);
+        ScreenShaderParams.applyGlass(shader, square);
 
         long now = System.nanoTime();
         float dt = lastNanos == 0L || now - lastNanos > 1_000_000_000L

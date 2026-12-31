@@ -16,6 +16,7 @@
     "ScreenMixin",
     "ScrollPanelMixin",
     "SkyRendererMixin",
+    "GameRendererMixin",
     "SystemToastMixin",
     "TabNavigationBarMixin",
     "TitleScreenMixin",

@@ -25,9 +25,6 @@ public abstract class ScreenMixin {
 
     @Unique
     private static void blackhole$drawInWorldHole(GuiGraphics graphics, Screen self) {
-        if (!ScreenState.holeDrawnThisFrame()) {
-            MenuHoleRenderer.extract(graphics, self.width, self.height);
-        }
         ScreenState.markHoleBackground();
     }
 

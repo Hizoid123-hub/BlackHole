@@ -12,6 +12,7 @@ public final class IrisCompatibility {
     private static Method getPipelineNullable = null;
     private static Class<?> irisPipelineClass = null;
     private static Method bindDefault = null;
+    private static boolean unknownAllowed = false;
 
     private IrisCompatibility() {}
 
@@ -24,16 +25,22 @@ public final class IrisCompatibility {
             Class<?> cls = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
             api = cls.getMethod("getInstance").invoke(null);
             isShaderPackInUse = cls.getMethod("isShaderPackInUse");
+        } catch (Throwable t) {
+            api = null;
+            isShaderPackInUse = null;
+        }
+        try {
             bypassField = Class.forName("net.irisshaders.iris.vertices.ImmediateState").getField("bypass");
+        } catch (Throwable t) {
+            bypassField = null;
+        }
+        try {
             Class<?> iris = Class.forName("net.irisshaders.iris.Iris");
             pipelineManager = iris.getMethod("getPipelineManager").invoke(null);
             getPipelineNullable = pipelineManager.getClass().getMethod("getPipelineNullable");
             irisPipelineClass = Class.forName("net.irisshaders.iris.pipeline.IrisRenderingPipeline");
             bindDefault = irisPipelineClass.getMethod("bindDefault");
         } catch (Throwable t) {
-            api = null;
-            isShaderPackInUse = null;
-            bypassField = null;
             pipelineManager = null;
             getPipelineNullable = null;
             irisPipelineClass = null;
@@ -47,11 +54,29 @@ public final class IrisCompatibility {
             return false;
         }
         try {
-            return Boolean.TRUE.equals(isShaderPackInUse.invoke(api));
+            boolean inUse = Boolean.TRUE.equals(isShaderPackInUse.invoke(api));
+            if (inUse) {
+                ensureUnknownShadersAllowed();
+            }
+            return inUse;
         } catch (Throwable t) {
             api = null;
             isShaderPackInUse = null;
             return false;
+        }
+    }
+
+    private static void ensureUnknownShadersAllowed() {
+        if (unknownAllowed) {
+            return;
+        }
+        unknownAllowed = true;
+        try {
+            Class<?> iris = Class.forName("net.irisshaders.iris.Iris");
+            Object config = iris.getMethod("getIrisConfig").invoke(null);
+            Method setUnknown = config.getClass().getMethod("setUnknown", boolean.class);
+            setUnknown.invoke(config, true);
+        } catch (Throwable t) {
         }
     }
 

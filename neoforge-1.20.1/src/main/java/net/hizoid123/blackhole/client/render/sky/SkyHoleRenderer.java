@@ -37,6 +37,14 @@ public final class SkyHoleRenderer {
     private static final SmoothValue SMOOTH_EL = new SmoothValue();
     private static final SmoothValue SMOOTH_OPACITY = new SmoothValue();
     private static long lastSmoothNanos = 0L;
+    private static boolean hasPending = false;
+    private static final Matrix4f PENDING_VIEW = new Matrix4f();
+    private static final Matrix4f PENDING_PROJECTION = new Matrix4f();
+    private static final Vector3f PENDING_DIR = new Vector3f();
+    private static float pendingSize = 1f;
+    private static float pendingAlpha = 1f;
+    private static float pendingNight = 1f;
+    private static float pendingSunset = 0f;
 
     private SkyHoleRenderer() {}
 
@@ -113,8 +121,21 @@ public final class SkyHoleRenderer {
                 return;
             }
             float night = Math.min(Math.max(starBrightness * 2f, 0f), 1f);
-            draw(shader, view, projection, dir,
-                    ModSettings.skySize(), alpha, night, sunset, IrisCompatibility.shaderPackInUse());
+            hasPending = false;
+            boolean iris = IrisCompatibility.shaderPackInUse();
+            if (iris && !IrisCompatibility.hasBypass()) {
+                PENDING_VIEW.set(view);
+                PENDING_PROJECTION.set(projection);
+                PENDING_DIR.set(dir);
+                pendingSize = ModSettings.skySize();
+                pendingAlpha = alpha;
+                pendingNight = night;
+                pendingSunset = sunset;
+                hasPending = true;
+                diag("deferred", alpha, viewCos);
+                return;
+            }
+            draw(shader, view, projection, dir, ModSettings.skySize(), alpha, night, sunset, iris, false);
             diag("drawn", alpha, viewCos);
         } catch (Throwable t) {
             failed = true;
@@ -122,8 +143,28 @@ public final class SkyHoleRenderer {
         }
     }
 
+    public static void renderDeferred() {
+        if (!hasPending) {
+            return;
+        }
+        hasPending = false;
+        try {
+            Minecraft minecraft = Minecraft.getInstance();
+            if (minecraft.getMainRenderTarget() != null) {
+                minecraft.getMainRenderTarget().bindWrite(false);
+            }
+            ShaderInstance shader = ShaderManager.skyHole(ModSettings.skyQuality());
+            if (shader != null) {
+                draw(shader, PENDING_VIEW, PENDING_PROJECTION, PENDING_DIR, pendingSize,
+                        pendingAlpha, pendingNight, pendingSunset, false, true);
+            }
+        } catch (Throwable t) {
+            LOG.warn("[blackhole] deferred sky black hole failed: {}", t.toString());
+        }
+    }
+
     private static void draw(ShaderInstance shader, Matrix4f view, Matrix4f projection,
-                             Vector3f dir, float size, float alpha, float night, float sunset, boolean iris) {
+                             Vector3f dir, float size, float alpha, float night, float sunset, boolean iris, boolean deferred) {
         SkyHoleParams.apply(shader, dir.x, dir.y, dir.z, size, (float) seconds, alpha, night, sunset);
         Uniform skyView = shader.getUniform("SkyView");
         if (skyView != null) {
@@ -134,14 +175,14 @@ public final class SkyHoleRenderer {
             skyProj.set(projection);
         }
 
-        boolean bypass = iris && IrisCompatibility.setBypass(true);
+        boolean bypass = iris && !deferred && IrisCompatibility.setBypass(true);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableDepthTest();
         RenderSystem.depthMask(false);
         RenderSystem.disableCull();
         try {
-            if (iris) {
+            if (iris && !deferred) {
                 IrisCompatibility.bindDefaultTarget();
             }
             QuadRenderer.sky(shader);

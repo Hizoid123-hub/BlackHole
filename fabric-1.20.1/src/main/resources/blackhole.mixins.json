@@ -15,6 +15,7 @@
     "RecipeToastMixin",
     "ScreenMixin",
     "SkyRendererMixin",
+    "GameRendererMixin",
     "SystemToastMixin",
     "TabNavigationBarMixin",
     "TitleScreenMixin",

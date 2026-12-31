@@ -23,10 +23,24 @@ public final class GlassPipelines {
             .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
             .build();
 
+    public static final RenderPipeline PIPELINE_SQUARE = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
+            .withLocation(Identifier.fromNamespaceAndPath("blackhole", "pipeline/glass_square"))
+            .withVertexShader(Identifier.fromNamespaceAndPath("blackhole", "core/glass"))
+            .withFragmentShader(Identifier.fromNamespaceAndPath("blackhole", "core/glass"))
+            .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+            .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+            .withBindGroupLayout(ShaderParams.PARAMS_LAYOUT)
+            .withColorTargetState(GuiRenderPipelineVariant.DEFAULT.colorTargetState())
+            .withPrimitiveTopology(PrimitiveTopology.QUADS)
+            .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+            .withShaderDefine("GLASS_SQUARE", 1)
+            .build();
+
     public static final GuiPipeline GLASS_PANEL = GuiPipeline.of(() -> PIPELINE);
+    public static final GuiPipeline GLASS_PANEL_SQUARE = GuiPipeline.of(() -> PIPELINE_SQUARE);
 
     public static boolean isGlass(RenderPipeline pipeline) {
-        return pipeline == PIPELINE;
+        return pipeline == PIPELINE || pipeline == PIPELINE_SQUARE;
     }
 
     private GlassPipelines() {}

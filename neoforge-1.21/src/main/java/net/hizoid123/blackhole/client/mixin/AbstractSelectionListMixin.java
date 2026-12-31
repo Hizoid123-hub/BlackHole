@@ -18,8 +18,7 @@ public abstract class AbstractSelectionListMixin {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;fill(IIIII)V", ordinal = 0))
     private void blackhole$selectionOuter(GuiGraphics graphics, int x1, int y1, int x2, int y2, int color,
                                           Operation<Void> original) {
-        float amount = GlassSpriteStyler.handle(graphics,
-                ResourceLocation.fromNamespaceAndPath("minecraft", "widget/button"), x1, y1, 0, x2 - x1, y2 - y1, 1f);
+        float amount = GlassSpriteStyler.drawSelectionRow(graphics, x1, y1, x2 - x1, y2 - y1);
         blackhole$selectionGlass = amount > 0f;
         if (!blackhole$selectionGlass) {
             original.call(graphics, x1, y1, x2, y2, color);

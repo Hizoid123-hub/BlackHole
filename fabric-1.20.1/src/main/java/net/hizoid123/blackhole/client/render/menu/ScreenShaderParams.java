@@ -188,8 +188,19 @@ public final class ScreenShaderParams {
     }
 
     public static void applyGlass(ShaderInstance shader) {
+        applyGlass(shader, false);
+    }
+
+    public static void applyGlass(ShaderInstance shader, boolean square) {
         refresh(false);
         setVec4(shader, 4);
         setVec4(shader, 5);
+        if (square) {
+            Uniform uniform = shader.getUniform("GlassShape2");
+            if (uniform != null) {
+                float[] d = VALUES[5];
+                uniform.set(d[0], d[1], d[2], 0f);
+            }
+        }
     }
 }

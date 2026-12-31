@@ -112,7 +112,7 @@ public abstract class AbstractSelectionListMixin implements SelectionBounds {
     private void blackhole$glassSelection(GuiGraphics graphics, int y, int entryWidth, int entryHeight, int borderColor, int fillColor, CallbackInfo ci) {
         int sx = x0 + (width - entryWidth) / 2;
         int sw = entryWidth;
-        float amount = GlassSpriteStyler.handle(graphics, new ResourceLocation("minecraft", "widget/button"), sx, y - 2, sw, entryHeight + 4, 1f);
+        float amount = GlassSpriteStyler.drawSelectionRow(graphics, sx, y - 2, sw, entryHeight + 4);
         if (amount > 0f) {
             ci.cancel();
         }

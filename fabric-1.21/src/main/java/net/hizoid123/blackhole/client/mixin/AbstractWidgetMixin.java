@@ -113,11 +113,19 @@ public abstract class AbstractWidgetMixin {
     private void blackhole$wrapRender(GuiGraphics graphics, int mouseX, int mouseY, float partialTick,
                                       Operation<Void> original) {
         blackhole$begin(graphics, mouseX, mouseY, partialTick);
+        boolean blackhole$forcedActive = !active && ModSettings.glassButtons() && !ScreenState.inExcludedScreen()
+                && ((Object) this instanceof net.minecraft.client.gui.components.AbstractButton);
+        if (blackhole$forcedActive) {
+            active = true;
+        }
         try {
             if (!blackhole$pushed || alpha > 0f) {
                 original.call(graphics, mouseX, mouseY, partialTick);
             }
         } finally {
+            if (blackhole$forcedActive) {
+                active = false;
+            }
             blackhole$end(graphics);
         }
     }

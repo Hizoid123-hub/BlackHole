@@ -63,6 +63,11 @@ public final class GlassButtonRenderer {
 
     public static void draw(GuiGraphicsExtractor graphics, int x, int y, int width, int height,
                             boolean active, float hover, float press, float alpha, float flash) {
+        draw(graphics, x, y, width, height, active, hover, press, alpha, flash, false);
+    }
+
+    public static void draw(GuiGraphicsExtractor graphics, int x, int y, int width, int height,
+                            boolean active, float hover, float press, float alpha, float flash, boolean square) {
         float h01 = clamp01(hover);
         float p01 = clamp01(press);
         float f01 = clamp01(flash);
@@ -88,7 +93,7 @@ public final class GlassButtonRenderer {
         graphics.pose().translate(cx, cy);
         graphics.pose().scale(sx, sy);
         graphics.pose().translate(-cx, -cy);
-        GlassPanelRenderer.draw(graphics, x, y, width, height, strength * alpha, fill);
+        GlassPanelRenderer.draw(graphics, x, y, width, height, strength * alpha, fill, false, null, square);
         graphics.pose().popMatrix();
     }
 }

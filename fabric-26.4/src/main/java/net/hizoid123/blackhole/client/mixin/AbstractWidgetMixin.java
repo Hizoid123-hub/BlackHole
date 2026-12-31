@@ -113,9 +113,17 @@ public abstract class AbstractWidgetMixin {
     @WrapMethod(method = "extractRenderState")
     private void blackhole$wrapRenderState(GuiGraphicsExtractor graphics, Operation<Void> original) {
         blackhole$begin(graphics);
+        boolean blackhole$forcedActive = !active && ModSettings.glassButtons() && !ScreenState.inExcludedScreen()
+                && ((Object) this instanceof net.minecraft.client.gui.components.AbstractButton);
+        if (blackhole$forcedActive) {
+            active = true;
+        }
         try {
             original.call(graphics);
         } finally {
+            if (blackhole$forcedActive) {
+                active = false;
+            }
             blackhole$end(graphics);
         }
     }

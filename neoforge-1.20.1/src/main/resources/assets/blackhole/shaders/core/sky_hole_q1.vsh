@@ -13,7 +13,7 @@ out vec3 skyDir;
 out float skyTan;
 
 void main() {
-    gl_Position = vec4(Position.xy, 0.000001, 1.0);
+    gl_Position = vec4(Position.xy, 1.0, 1.0);
     vertexColor = Color;
     screenUv = Position.xy * 0.5 + 0.5;
     aspect = abs(SkyProj[1][1] / SkyProj[0][0]);

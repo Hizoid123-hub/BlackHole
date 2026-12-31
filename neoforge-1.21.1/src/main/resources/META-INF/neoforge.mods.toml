@@ -4,7 +4,7 @@ license = "MIT"
 
 [[mods]]
 modId = "blackhole"
-version = "0.96+1.21.1-neoforge"
+version = "0.98+1.21.1-neoforge"
 displayName = "BlackHole"
 authors = "Hizoid123"
 iconFile = "assets/blackhole/icon.png"

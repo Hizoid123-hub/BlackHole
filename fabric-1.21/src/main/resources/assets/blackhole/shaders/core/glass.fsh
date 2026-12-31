@@ -2,6 +2,7 @@
 
 uniform vec4 GlassShape;
 uniform vec4 GlassShape2;
+uniform vec4 GlassExtra;
 
 in vec4 vertexColor;
 in vec2 localUv;
@@ -26,6 +27,7 @@ void main() {
     float matte       = haveParams ? GlassShape2.x : 0.6;
     float gloss       = haveParams ? GlassShape2.y : 1.0;
     float edgeW       = haveParams ? GlassShape2.z : 1.0;
+    float square      = GlassExtra.x;
 
     vec3 c8 = floor(vertexColor.rgb * 255.0 + 0.5);
     vec3 bits = mod(c8, 2.0);
@@ -39,7 +41,7 @@ void main() {
     size = max(size, vec2(2.0));
 
     vec2 halfSize = size * 0.5;
-    float radius = min(size.x, size.y) * 0.5 * clamp(mix(roundness, min(roundness, 0.3), boxy), 0.0, 1.0);
+    float radius = min(size.x, size.y) * 0.5 * clamp(mix(roundness, min(roundness, 0.3), boxy), 0.0, 1.0) * clamp(square, 0.0, 1.0);
     vec2 p = (localUv - 0.5) * size;
 
     float ang = atan(p.y, p.x);

@@ -268,7 +268,7 @@ public final class GlassSpriteStyler {
                 }
                 State s = track(widget, x, y, w, h, !disabled && highlighted);
                 g.flush();
-                GlassButtonRenderer.draw(g, x, y, w, h, !disabled, s.hover, s.press, a * amt, s.flash);
+                GlassButtonRenderer.draw(g, x, y, w, h, !disabled, s.hover, s.press, a * amt, s.flash, squareButtons());
                 return amt;
             }
             case "widget/slider", "widget/slider_highlighted" -> {
@@ -442,7 +442,7 @@ public final class GlassSpriteStyler {
                     return 0f;
                 }
                 g.flush();
-                GlassPanelRenderer.draw(g, x, y, w, h, 1.05f * a * amt, 0f, true, DARK);
+                GlassPanelRenderer.draw(g, x, y, w, h, 1.05f * a * amt, 0f, true, DARK, true);
                 return amt;
             }
             case "widget/popup/divider" -> {
@@ -487,6 +487,22 @@ public final class GlassSpriteStyler {
         }
     }
 
+    private static boolean squareButtons() {
+        return false;
+    }
+
+    public static float drawSelectionRow(GuiGraphics g, int x, int y, int w, int h) {
+        long now = System.nanoTime();
+        boolean excluded = ScreenState.inExcludedScreen();
+        float amt = BUTTONS.amount(!excluded && ModSettings.glassButtons(), now);
+        if (amt <= 0f) {
+            return 0f;
+        }
+        g.flush();
+        GlassButtonRenderer.draw(g, x, y, w, h, true, 0.3f, 0f, amt, 0f, true);
+        return amt;
+    }
+
     private static State track(int widget, int x, int y, int w, int h, boolean hovered) {
         long now = System.nanoTime();
 
@@ -529,7 +545,7 @@ public final class GlassSpriteStyler {
             s.pressV = 0f;
         } else if (ModSettings.liquidIntensity() > 0.001f) {
             float k = 260f * speed * speed;
-            float c = 16f * speed;
+            float c = 34f * speed;
             int steps = Math.max(1, (int) Math.ceil(dt * 120f));
             float step = dt / steps;
             for (int i = 0; i < steps; i++) {

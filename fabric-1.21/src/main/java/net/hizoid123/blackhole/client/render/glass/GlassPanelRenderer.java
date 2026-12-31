@@ -1,5 +1,6 @@
 package net.hizoid123.blackhole.client.render.glass;
 
+import com.mojang.blaze3d.shaders.Uniform;
 import net.hizoid123.blackhole.client.config.ModSettings;
 import net.hizoid123.blackhole.client.render.common.SmoothColor;
 import net.hizoid123.blackhole.client.render.common.SmoothValue;
@@ -7,6 +8,7 @@ import org.joml.Vector4f;
 import net.hizoid123.blackhole.client.render.common.ShaderParams;
 import net.hizoid123.blackhole.client.render.menu.ScreenShaderParams;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.ShaderInstance;
 
 public final class GlassPanelRenderer {
 
@@ -27,7 +29,19 @@ public final class GlassPanelRenderer {
 
     public static void draw(GuiGraphics graphics, int x, int y, int width, int height,
                             float strength, float fill, boolean boxy, float[] tintOverride) {
+        draw(graphics, x, y, width, height, strength, fill, boxy, tintOverride, false);
+    }
+
+    public static void draw(GuiGraphics graphics, int x, int y, int width, int height,
+                            float strength, float fill, boolean boxy, float[] tintOverride, boolean square) {
         ScreenShaderParams.ensureGlass();
+        ShaderInstance shader = ShaderParams.glass();
+        if (shader != null) {
+            Uniform extra = shader.getUniform("GlassExtra");
+            if (extra != null) {
+                extra.set(square ? 0f : 1f, 1f, 1f, 1f);
+            }
+        }
 
         long now = System.nanoTime();
         float dt = lastNanos == 0L || now - lastNanos > 1_000_000_000L

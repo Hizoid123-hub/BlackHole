@@ -51,6 +51,9 @@ void main() {
 
     vec2 halfSize = size * 0.5;
     float radius = min(size.x, size.y) * 0.5 * clamp(mix(roundness, min(roundness, 0.3), boxy), 0.0, 1.0);
+#ifdef GLASS_SQUARE
+    radius = 0.0;
+#endif
     vec2 p = (localUv - 0.5) * size;
 
     float ang = atan(p.y, p.x);

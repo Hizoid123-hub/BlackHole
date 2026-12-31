@@ -39,15 +39,25 @@ public final class MenuHoleRenderer {
 
     public static void extractLoading(GuiGraphicsExtractor graphics, int width, int height, float progress) {
         long now = System.nanoTime();
+        boolean fresh = lastLoadNanos == 0L || now - lastLoadNanos > 500_000_000L;
+        if (fresh) {
+            loadShown = 0f;
+        }
         float dt = (float) AnimationClock.since(now, lastLoadNanos, AnimationClock.MAX_FRAME_DELTA);
         lastLoadNanos = now;
         float target = progress >= 0f ? progress : 0.4f + 0.2f * (float) Math.sin(animSeconds * 1.4);
         target = Math.min(Math.max(target, 0f), 1f);
-        loadShown += (target - loadShown) * (1f - (float) Math.exp(-dt * 3f));
+        if (progress >= 0f && !fresh && target < loadShown) {
+            target = loadShown;
+        }
+        loadShown += (target - loadShown) * (1f - (float) Math.exp(-dt * 5f));
+        if (target >= 0.999f) {
+            loadShown = 1f;
+        }
         menu(graphics, width, height, true, 0.15f + 0.8f * loadShown);
         if (progress >= 0f) {
             var font = net.minecraft.client.Minecraft.getInstance().font;
-            String text = Math.round(target * 100f) + "%";
+            String text = Math.round(loadShown * 100f) + "%";
             graphics.centeredText(font, text, width / 2, height / 2 + 58, 0xFFFFFFFF);
         }
     }
