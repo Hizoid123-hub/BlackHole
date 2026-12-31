@@ -42,6 +42,8 @@
 
 ## Старые версии
 
+Исходники версии 0.96 (все 17 сборок) остались в ветке [`0.96`](https://github.com/Hizoid123-hub/BlackHole/tree/0.96).
+
 Предыдущие версии мода (Fabric 26.2) лежат в релизах GitHub:
 
 - [BlackHole 0.5](https://github.com/Hizoid123-hub/BlackHole/releases/tag/v0.5) — первая версия
